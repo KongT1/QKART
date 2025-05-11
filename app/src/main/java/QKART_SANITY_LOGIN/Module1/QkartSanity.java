@@ -3,27 +3,6 @@
  */
 package QKART_SANITY_LOGIN.Module1;
 
-<<<<<<< ours
-//import java.io.File;
-import java.net.MalformedURLException;
-import java.net.URL;
-//import java.util.Arrays;
-//import java.util.List;
-//import java.util.Set;
-import java.util.concurrent.TimeUnit;
-
-//import org.apache.commons.io.FileUtils;
-//import org.openqa.selenium.By;
-//import org.openqa.selenium.OutputType;
-//import org.openqa.selenium.TakesScreenshot;
-//import org.openqa.selenium.WebDriver;
-//import org.openqa.selenium.WebElement;
-import org.openqa.selenium.remote.BrowserType;
-import org.openqa.selenium.remote.DesiredCapabilities;
-import org.openqa.selenium.remote.RemoteWebDriver;
-//import org.openqa.selenium.support.ui.ExpectedConditions;
-//import org.openqa.selenium.support.ui.WebDriverWait;
-=======
 import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -43,7 +22,6 @@ import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
->>>>>>> theirs
 
 public class QkartSanity {
 
@@ -352,12 +330,40 @@ public class QkartSanity {
         // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 06: MILESTONE 5
 
         // TODO: Register a new user
+        registration.navigateToRegisterPage();
+
+        // Register a new user
+        status = registration.registerUser("testUser", "abc@123", true);
+        if (!status) {
+            logStatus("TestCase 5", "Test Case Failure. Verify that cart can be edited:", "FAIL");
+        }
+
 
         // TODO: Login using the newly registed user
+        lastGeneratedUserName = registration.lastGeneratedUsername;
+
+        // Go to the login page
+        //Login login = new Login(driver);
+        login.navigateToLoginPage();
+        status = login.PerformLogin(lastGeneratedUserName, "abc@123");
+        if (!status) {
+            logStatus("Step Failure", "User Perform Login Failed", status ? "PASS" : "FAIL");
+            logStatus("End TestCase", "Test Case 5: Verify that cart can be edited: ", status ? "PASS" : "FAIL");
+        }
 
         // TODO: Add "Xtend Smart Watch" to cart
+       // Home homePage = new Home(driver);
+        homePage.navigateToHome();
+
+        // Find required products by searching and add them to the user's cart
+        status = homePage.searchForProduct("Xtend");
+        homePage.addProductToCart("Xtend Smart Watch");
+
 
         // TODO: Add "Yarine Floor Lamp" to cart
+        status = homePage.searchForProduct("Yarine");
+        homePage.addProductToCart("Yarine Floor Lamp");
+        
 
         // update watch quantity to 2
         homePage.changeProductQuantityinCart("Xtend Smart Watch", 2);
@@ -455,66 +461,66 @@ public class QkartSanity {
 
         try {
             // Execute Test Case 1
-            totalTests += 1;
-            status = TestCase01(driver);
-            if (status) {
-                passedTests += 1;
-            }
+           totalTests += 1;
+           status = TestCase01(driver);
+           if (status) {
+             passedTests += 1;
+           }
 
-            System.out.println("");
+           System.out.println("");
 
             // Execute Test Case 2
             totalTests += 1;
             status = TestCase02(driver);
             if (status) {
                 passedTests += 1;
-            }
+           }
 
             System.out.println("");
             // Execute Test Case 3
-            // totalTests += 1;
-            // status = TestCase03(driver);
-            // if (status) {
-            // passedTests += 1;
-            // }
+             totalTests += 1;
+            status = TestCase03(driver);
+            if (status) {
+            passedTests += 1;
+            }
 
-            // System.out.println("");
+             System.out.println("");
 
             // Execute Test Case 4
-            // totalTests += 1;
-            // status = TestCase04(driver);
-            // if (status) {
-            // passedTests += 1;
-            // }
+             totalTests += 1;
+            status = TestCase04(driver);
+            if (status) {
+            passedTests += 1;
+            }
 
-            // System.out.println("");
+             System.out.println("");
 
             // Execute Test Case 5
-            // totalTests += 1;
-            // status = TestCase05(driver);
-            // if (status) {
-            // passedTests += 1;
-            // }
+            totalTests += 1;
+            status = TestCase05(driver);
+            if (status) {
+            passedTests += 1;
+            }
 
             // System.out.println("");
 
             // Execute Test Case 6
-            // totalTests += 1;
-            // status = TestCase06(driver);
-            // if (status) {
-            // passedTests += 1;
-            // }
+            totalTests += 1;
+            status = TestCase06(driver);
+            if (status) {
+            passedTests += 1;
+            }
 
-            // System.out.println("");
+             System.out.println("");
 
             // Execute Test Case 7
-            // totalTests += 1;
-            // status = TestCase07(driver);
-            // if (status) {
-            // passedTests += 1;
-            // }
+            totalTests += 1;
+             status = TestCase07(driver);
+             if (status) {
+             passedTests += 1;
+             }
 
-            // System.out.println("");
+            System.out.println("");
 
 
         } catch (Exception e) {

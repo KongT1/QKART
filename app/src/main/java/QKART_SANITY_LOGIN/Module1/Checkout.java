@@ -32,6 +32,10 @@ public class Checkout {
              * Click on the "Add new address" button, enter the addressString in the address
              * text box and click on the "ADD" button to save the address
              */
+            driver.findElement(By.xpath("//button[text()='Add new address']")).click();
+            driver.findElement(By.xpath("//textarea[@placeholder='Enter your complete address']")).sendKeys(addresString);
+            driver.findElement(By.xpath("//button[text()='Add']")).click();
+            Thread.sleep(3000);
             return false;
         } catch (Exception e) {
             System.out.println("Exception occurred while entering address: " + e.getMessage());
@@ -50,6 +54,13 @@ public class Checkout {
              * Iterate through all the address boxes to find the address box with matching
              * text, addressToSelect and click on it
              */
+            List<WebElement> addr=driver.findElements(By.xpath("//div[@class='address-item not-selected MuiBox-root css-0']/div[1]/p"));
+            for(WebElement a:addr){
+                if(a.getText().equalsIgnoreCase(addressToSelect)){
+                    a.click();
+                    return true;
+                }
+            }
             System.out.println("Unable to find the given address");
             return false;
         } catch (Exception e) {
@@ -66,7 +77,9 @@ public class Checkout {
         try {
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             // Find the "PLACE ORDER" button and click on it
-            return false;
+            driver.findElement(By.xpath("//button[text()='PLACE ORDER']")).click();
+
+            return true;
 
         } catch (Exception e) {
             System.out.println("Exception while clicking on PLACE ORDER: " + e.getMessage());
@@ -80,6 +93,10 @@ public class Checkout {
     public Boolean verifyInsufficientBalanceMessage() {
         try {
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 07: MILESTONE 6
+           String mssg=driver.findElement(By.xpath("//div[text()='You do not have enough balance in your wallet for this purchase']")).getText();
+           if(mssg.equals("You do not have enough balance in your wallet for this purchase")){
+            return true;
+           } 
             return false;
         } catch (Exception e) {
             System.out.println("Exception while verifying insufficient balance message: " + e.getMessage());

@@ -1,23 +1,15 @@
 package QKART_SANITY_LOGIN.Module1;
 
-<<<<<<< ours
-//import java.util.ArrayList;
-//import java.util.List;
-=======
+import java.security.Key;
 import java.util.ArrayList;
 import java.util.List;
->>>>>>> theirs
-
+import javax.lang.model.util.ElementScanner6;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
-<<<<<<< ours
-//import org.openqa.selenium.support.ui.ExpectedConditions;
-//import org.openqa.selenium.support.ui.WebDriverWait;
-=======
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
->>>>>>> theirs
 
 public class Home {
     RemoteWebDriver driver;
@@ -58,6 +50,10 @@ public class Home {
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 03: MILESTONE 1
             // Clear the contents of the search box and Enter the product name in the search
             // box
+            WebElement elt=driver.findElement(By.xpath("(//input[@name='search'])[1]"));
+            elt.clear();
+            elt.sendKeys(product+Keys.ENTER);
+            Thread.sleep(3000);
             return true;
         } catch (Exception e) {
             System.out.println("Error while searching for a product: " + e.getMessage());
@@ -75,6 +71,7 @@ public class Home {
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 03: MILESTONE 1
             // Find all webelements corresponding to the card content section of each of
             // search results
+            searchResults=driver.findElements(By.xpath("(//div[@class='MuiCardContent-root css-1qw96cp'])"));
             return searchResults;
         } catch (Exception e) {
             System.out.println("There were no search results: " + e.getMessage());
@@ -92,6 +89,7 @@ public class Home {
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 03: MILESTONE 1
             // Check the presence of "No products found" text in the web page. Assign status
             // = true if the element is *displayed* else set status = false
+            status=driver.findElement(By.xpath("//h4[text()=' No products found ']")).isDisplayed();
             return status;
         } catch (Exception e) {
             return status;
@@ -112,6 +110,20 @@ public class Home {
              * 
              * Return true if these operations succeeds
              */
+         List<WebElement> title= driver.findElements(By.xpath("//p[@class='MuiTypography-root MuiTypography-body1 css-yg30e6']"));
+            List<WebElement> addtobutton=driver.findElements(By.xpath("//button[text()='Add to cart']"));
+
+            for(int i=0;i<title.size();i++){
+                WebElement tit=title.get(i);
+                String t=tit.getText();
+                if(t.equals(productName)){
+                    WebElement add=addtobutton.get(i);
+                    add.click();
+                    Thread.sleep(3000);
+                    return true;
+                }
+            }
+
             System.out.println("Unable to find the given product");
             return false;
         } catch (Exception e) {
@@ -128,7 +140,10 @@ public class Home {
         try {
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             // Find and click on the the Checkout button
-            return status;
+            driver.findElement(By.xpath("//button[text()='Checkout']")).click();
+            Thread.sleep(2000);
+
+            return true;
         } catch (Exception e) {
             System.out.println("Exception while clicking on Checkout: " + e.getMessage());
             return status;
@@ -148,6 +163,31 @@ public class Home {
             // Increment or decrement the quantity of the matching product until the current
             // quantity is reached (Note: Keep a look out when then input quantity is 0,
             // here we need to remove the item completely from the cart)
+            List<WebElement> parentelts=driver.findElements(By.xpath("//div[@class='MuiBox-root css-1gjj37g']"));
+
+            for(WebElement parentelt:parentelts){
+             WebElement title=parentelt.findElement(By.xpath("./div[1]"));
+             String t=title.getText();
+             if(t.equals(productName)){
+                while(true){
+                WebElement quant=parentelt.findElement(By.xpath(".//div[@data-testid='item-qty']"));
+                String qtext=quant.getText();
+                int q=Integer.parseInt(qtext);
+
+                if(quantity>q){
+                    parentelt.findElement(By.xpath(".//div[2]/div[1]/button[2]")).click();
+                    Thread.sleep(3000);
+                }
+                else if(quantity<q){
+                    parentelt.findElement(By.xpath(".//div[2]/div[1]/button[1]")).click();
+                    Thread.sleep(3000);
+                }
+                else 
+                    break;
+            }
+             }
+            }
+
 
 
             return false;

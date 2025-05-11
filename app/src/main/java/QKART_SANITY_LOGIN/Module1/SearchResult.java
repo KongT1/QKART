@@ -26,6 +26,8 @@ public class SearchResult {
         // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 03: MILESTONE 1
         // Find the element containing the title (product name) of the search result and
         // assign the extract title text to titleOfSearchResult
+        WebElement child= parentElement.findElement(By.xpath(".//p[@class='MuiTypography-root MuiTypography-body1 css-yg30e6']"));
+        titleOfSearchResult= child.getText();
         return titleOfSearchResult;
     }
 
@@ -37,6 +39,9 @@ public class SearchResult {
 
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 04: MILESTONE 2
             // Find the link of size chart in the parentElement and click on it
+            parentElement.findElement(By.xpath(".//button[text()='Size chart']")).click();
+            Thread.sleep(2000);
+
             return true;
         } catch (Exception e) {
             System.out.println("Exception while opening Size chart: " + e.getMessage());
@@ -75,6 +80,15 @@ public class SearchResult {
              * the element is "SIZE CHART". If the text "SIZE CHART" matches for the
              * element, set status = true , else set to false
              */
+
+             WebElement sizebutton=parentElement.findElement(By.xpath(".//button[text()='Size chart']"));
+             if(sizebutton.isDisplayed()){
+                String str=sizebutton.getText();
+
+                if(str.equalsIgnoreCase("Size chart")){
+                    status=true;
+                }
+             }
             return status;
         } catch (Exception e) {
             return status;
@@ -99,6 +113,35 @@ public class SearchResult {
              * Validate that the contents of expectedTableBody are present in the table body
              * in the same order
              */
+            for(int i=0;i<expectedTableHeaders.size();i++){
+                String header=expectedTableHeaders.get(i);
+                int col=i+1;
+
+                WebElement  headerelt=driver.findElement(By.xpath("//table/thead/tr/th["+col+"]"));
+
+                String actualheader=headerelt.getText();
+                if(!actualheader.equals(header)){
+                    status=false;
+                }
+            }
+
+            for(int i=0;i<expectedTableBody.size();i++){
+                List<String> expectedrow=expectedTableBody.get(i);
+      
+                
+
+                for(int j=0;j<expectedrow.size();j++){
+                    String bodyval=expectedrow.get(i);
+                    int row=i+1;
+                    int col=j+1;
+                    WebElement bodyelt=driver.findElement(By.xpath("//table/tbody/tr["+row+"]/td["+col+"]"));
+                    String txt=bodyelt.getText();
+                    if(!txt.equals(bodyval)){
+                        status=false;
+                    }
+                }
+            }
+
             return status;
 
         } catch (Exception e) {
@@ -115,6 +158,8 @@ public class SearchResult {
         try {
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 04: MILESTONE 2
             // If the size dropdown exists and is displayed return true, else return false
+            status=driver.findElement(By.xpath("//select[@id='uncontrolled-native']")).isDisplayed();
+
             return status;
         } catch (Exception e) {
             return status;
