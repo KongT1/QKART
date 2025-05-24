@@ -1,11 +1,18 @@
 package QKART_SANITY_LOGIN.Module1;
 
+<<<<<<< ours
 import java.security.Key;
 import java.util.ArrayList;
 import java.util.List;
 import javax.lang.model.util.ElementScanner6;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+=======
+import java.util.ArrayList;
+import java.util.List;
+
+import org.openqa.selenium.By;
+>>>>>>> theirs
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -31,6 +38,7 @@ public class Home {
             WebElement logout_button = driver.findElement(By.className("MuiButton-text"));
             logout_button.click();
 
+            // SLEEP_STMT_10: Wait for Logout to complete
             // Wait for Logout to Complete
             Thread.sleep(3000);
 
@@ -138,12 +146,16 @@ public class Home {
     public Boolean clickCheckout() {
         Boolean status = false;
         try {
+<<<<<<< ours
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             // Find and click on the the Checkout button
             driver.findElement(By.xpath("//button[text()='Checkout']")).click();
             Thread.sleep(2000);
 
             return true;
+=======
+            return status;
+>>>>>>> theirs
         } catch (Exception e) {
             System.out.println("Exception while clicking on Checkout: " + e.getMessage());
             return status;
