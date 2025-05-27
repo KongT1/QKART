@@ -1,18 +1,15 @@
 package QKART_SANITY_LOGIN.Module1;
 
-<<<<<<< ours
 import java.security.Key;
 import java.util.ArrayList;
 import java.util.List;
 import javax.lang.model.util.ElementScanner6;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
-=======
-import java.util.ArrayList;
-import java.util.List;
+//import java.util.ArrayList;
+//import java.util.List;
 
-import org.openqa.selenium.By;
->>>>>>> theirs
+//import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -20,7 +17,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class Home {
     RemoteWebDriver driver;
-    String url = "https://crio-qkart-frontend-qa.vercel.app";
+    String url = "https://crio-qkart-frontend-qa.vercel.app/";
 
     public Home(RemoteWebDriver driver) {
         this.driver = driver;
@@ -61,7 +58,15 @@ public class Home {
             WebElement elt=driver.findElement(By.xpath("(//input[@name='search'])[1]"));
             elt.clear();
             elt.sendKeys(product+Keys.ENTER);
-            Thread.sleep(3000);
+           // Thread.sleep(3000);
+           WebDriverWait wait=new WebDriverWait(driver,3);
+           wait.until(ExpectedConditions.or
+           (
+            ExpectedConditions.presenceOfElementLocated(By.xpath("//h4[text()=' No products found ']")),
+
+           ExpectedConditions.visibilityOfElementLocated(By.xpath("(//div[@class='MuiCardContent-root css-1qw96cp'])"))
+           )
+           );
             return true;
         } catch (Exception e) {
             System.out.println("Error while searching for a product: " + e.getMessage());
@@ -146,16 +151,12 @@ public class Home {
     public Boolean clickCheckout() {
         Boolean status = false;
         try {
-<<<<<<< ours
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             // Find and click on the the Checkout button
             driver.findElement(By.xpath("//button[text()='Checkout']")).click();
             Thread.sleep(2000);
 
             return true;
-=======
-            return status;
->>>>>>> theirs
         } catch (Exception e) {
             System.out.println("Exception while clicking on Checkout: " + e.getMessage());
             return status;
@@ -185,14 +186,20 @@ public class Home {
                 WebElement quant=parentelt.findElement(By.xpath(".//div[@data-testid='item-qty']"));
                 String qtext=quant.getText();
                 int q=Integer.parseInt(qtext);
+                WebDriverWait wait=new WebDriverWait(driver,3);
+
 
                 if(quantity>q){
                     parentelt.findElement(By.xpath(".//div[2]/div[1]/button[2]")).click();
-                    Thread.sleep(3000);
+                   // Thread.sleep(3000);
+
+                   wait.until(ExpectedConditions.textToBePresentInElement(parentelt.findElement(By.xpath(".//div[@data-testid='item-qty']")),String.valueOf(q+1)));
                 }
                 else if(quantity<q){
                     parentelt.findElement(By.xpath(".//div[2]/div[1]/button[1]")).click();
-                    Thread.sleep(3000);
+                   // Thread.sleep(3000);
+                   wait.until(ExpectedConditions.textToBePresentInElement(parentelt.findElement(By.xpath(".//div[@data-testid='item-qty']")),String.valueOf(q-1)));
+
                 }
                 else 
                     break;

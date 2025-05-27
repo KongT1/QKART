@@ -35,7 +35,9 @@ public class Checkout {
             driver.findElement(By.xpath("//button[text()='Add new address']")).click();
             driver.findElement(By.xpath("//textarea[@placeholder='Enter your complete address']")).sendKeys(addresString);
             driver.findElement(By.xpath("//button[text()='Add']")).click();
-            Thread.sleep(3000);
+           // Thread.sleep(3000);
+           WebDriverWait wait=new WebDriverWait(driver,3);
+           wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//div[@class='address-item not-selected MuiBox-root css-0']/div[1]/p")));
             return false;
         } catch (Exception e) {
             System.out.println("Exception occurred while entering address: " + e.getMessage());
@@ -75,15 +77,11 @@ public class Checkout {
      */
     public Boolean placeOrder() {
         try {
-<<<<<<< ours
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             // Find the "PLACE ORDER" button and click on it
             driver.findElement(By.xpath("//button[text()='PLACE ORDER']")).click();
 
             return true;
-=======
-            return false;
->>>>>>> theirs
 
         } catch (Exception e) {
             System.out.println("Exception while clicking on PLACE ORDER: " + e.getMessage());

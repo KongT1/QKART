@@ -27,7 +27,8 @@ public class Register {
     public Boolean registerUser(String Username, String Password, Boolean makeUsernameDynamic)
             throws InterruptedException {
         // Find the Username Text Box
-        WebElement username_txt_box = this.driver.findElement(By.id("username"));
+      
+        WebElement username_txt_box = this.driver.findElement(By.xpath("//input[@id='username']"));
 
         // Get time stamp for generating a unique username
         Timestamp timestamp = new Timestamp(System.currentTimeMillis());
@@ -62,9 +63,11 @@ public class Register {
         // Click the register now button
         register_now_button.click();
         // Wait for registration to complete
-        Thread.sleep(3000);
+        //Thread.sleep(3000);
 
         // SLEEP_STMT_06: Wait for new user to get created in the backend
+        WebDriverWait wait=new WebDriverWait(driver, 5);
+        wait.until(ExpectedConditions.or(ExpectedConditions.urlContains("/login"),ExpectedConditions.visibilityOfElementLocated(By.id("notistack-snackbar"))));
 
         this.lastGeneratedUsername = test_data_username;
 

@@ -48,8 +48,9 @@ public class Login {
 
         // SLEEP_STMT_13: Wait for Login to Complete
         // Wait for Login action to complete
-        Thread.sleep(5000);
-
+        //Thread.sleep(5000);
+        FluentWait<RemoteWebDriver> fwait=new FluentWait<RemoteWebDriver>(driver).withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofMillis(250));
+        fwait.until(ExpectedConditions.invisibilityOf(login_button));
         return this.VerifyUserLoggedIn(Username);
     }
 
