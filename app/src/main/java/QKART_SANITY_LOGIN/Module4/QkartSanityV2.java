@@ -178,7 +178,7 @@ public class QkartSanityV2 {
 
         // Search for product
         status = homePage.searchForProduct("Gesundheit");
-        if (status) {
+        if (!status) {
             logStatus("TestCase 3", "Test Case Failure. Invalid keyword returned results", "FAIL");
             return false;
         }
@@ -727,7 +727,7 @@ public class QkartSanityV2 {
 
             System.out.println("");
 
-            // Execute Test Case 2
+            // // Execute Test Case 2
             totalTests += 1;
             status = TestCase02(driver);
             if (status) {
@@ -763,7 +763,7 @@ public class QkartSanityV2 {
 
             System.out.println("");
 
-            // Execute Test Case 6
+            // // Execute Test Case 6
             totalTests += 1;
             status = TestCase06(driver);
             if (status) {
@@ -772,7 +772,7 @@ public class QkartSanityV2 {
 
             System.out.println("");
 
-            // Execute Test Case 7
+            // // Execute Test Case 7
             totalTests += 1;
             status = TestCase07(driver);
             if (status) {
@@ -781,7 +781,7 @@ public class QkartSanityV2 {
 
             System.out.println("");
 
-            // Execute Test Case 8
+            // // Execute Test Case 8
             totalTests += 1;
             status = TestCase08(driver);
             if (status) {
@@ -790,7 +790,7 @@ public class QkartSanityV2 {
 
             System.out.println("");
 
-            // Execute Test Case 9
+            // // Execute Test Case 9
             totalTests += 1;
             status = TestCase09(driver);
             if (status) {
@@ -799,7 +799,7 @@ public class QkartSanityV2 {
 
             System.out.println("");
 
-            // Execute Test Case 10
+            // // Execute Test Case 10
             totalTests += 1;
             status = TestCase10(driver);
             if (status) {
@@ -808,7 +808,7 @@ public class QkartSanityV2 {
 
             System.out.println("");
 
-            // Execute Test Case 11
+            // // Execute Test Case 11
             totalTests += 1;
             status = TestCase11(driver);
             if (status) {
