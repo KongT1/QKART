@@ -213,26 +213,17 @@ public class QKART_Tests {
                 logStatus("Step Success", "Validated presence of drop down", status ? "PASS" : "FAIL");
 
                 // Open the size chart
-                status=result.openSizechart();
-                Assert.assertTrue(status,"Unable to open SizeChart");
-                if (result.openSizechart()) {
-                    // Verify if the size chart contents matches the expected values
-                    status=result.validateSizeChartContents(expectedTableHeaders, expectedTableBody, driver);
-                    Assert.assertTrue(status,"Failed while validating contents of Size Chart Link");
-                    if (result.validateSizeChartContents(expectedTableHeaders, expectedTableBody, driver)) {
-                        logStatus("Step Success", "Successfully validated contents of Size Chart Link", "PASS");
-                    } else {
-                        logStatus("Step Failure", "Failure while validating contents of Size Chart Link", "FAIL");
-                        
-                    }
+                status = result.openSizechart();
+                assertTrue(status,"Test Case Fail. Failure to open Size Chart : FAIL");
+                
+                // Verify if the size chart contents matches the expected values
+                status = result.validateSizeChartContents(expectedTableHeaders, expectedTableBody, driver);
+                assertTrue(status,"Failure while validating contents of Size Chart Link : FAIL");
+
 
                     // Close the size chart modal
                     status = result.closeSizeChart(driver);
 
-                } else {
-                    logStatus("TestCase 4", "Test Case Fail. Failure to open Size Chart", "FAIL");
-                    
-                }
 
             } else {
                 logStatus("TestCase 4", "Test Case Fail. Size Chart Link does not exist", "FAIL");
