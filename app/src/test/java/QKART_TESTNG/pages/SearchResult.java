@@ -33,15 +33,13 @@ public class SearchResult {
     /*
      * Return Boolean denoting if the open size chart operation was successful
      */
-    public Boolean openSizechart(WebDriver driver) {
+    public Boolean openSizechart() {
         try {
             // Find the link of size chart in the parentElement and click on it
-             WebElement element = parentElement.findElement(By.xpath(".//button[text()='Size chart']"));
+            WebElement element = parentElement.findElement(By.xpath(".//button[text()='Size chart']"));
             element.click();
 
-           // Thread.sleep(3000);
-           WebDriverWait wait =new WebDriverWait(driver,10);
-           wait.until(ExpectedConditions.visibilityOf(driver.findElement(By.className("MuiDialog-paperScrollPaper"))));
+            Thread.sleep(3000);
             return true;
         } catch (Exception e) {
             System.out.println("Exception while opening Size chart: " + e.getMessage());
