@@ -213,9 +213,9 @@ public class QKART_Tests {
                 logStatus("Step Success", "Validated presence of drop down", status ? "PASS" : "FAIL");
 
                 // Open the size chart
-                status=result.openSizechart();
+                status=result.openSizechart(driver);
                 Assert.assertTrue(status,"Unable to open SizeChart");
-                if (result.openSizechart()) {
+                if (result.openSizechart(driver)) {
                     // Verify if the size chart contents matches the expected values
                     status=result.validateSizeChartContents(expectedTableHeaders, expectedTableBody, driver);
                     Assert.assertTrue(status,"Failed while validating contents of Size Chart Link");
