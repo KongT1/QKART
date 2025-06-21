@@ -37,7 +37,7 @@ public class QKART_Tests {
     static RemoteWebDriver driver;
     public static String lastGeneratedUserName;
 
-     @BeforeSuite
+     @BeforeSuite(alwaysRun = true)
     public static void createDriver() throws MalformedURLException {
         // Launch Browser using Zalenium
         final DesiredCapabilities capabilities = new DesiredCapabilities();
@@ -49,16 +49,17 @@ public class QKART_Tests {
     /*
      * Testcase01: Verify a new user can successfully register
      */
-         @Test(enabled = false)
-         public void TestCase01() throws InterruptedException {
+         @Test(priority = 1,description = "Verify registration happens correctly",groups = {"Sanity_test"})
+         @Parameters({"Username","Password"})
+         public void TestCase01(String username,String password) throws InterruptedException {
          Boolean status;
          logStatus("Start TestCase", "Test Case 1: Verify User Registration", "DONE");
-         takeScreenshot(driver, "StartTestCase", "TestCase1");
+       //  takeScreenshot(driver, "StartTestCase", "TestCase1");
 
         // Visit the Registration page and register a new user
         Register registration = new Register(driver);
         registration.navigateToRegisterPage();
-         status = registration.registerUser("testUser", "abc@123", true);
+         status = registration.registerUser(username, password, true);
         assertTrue(status, "Failed to register new user");
  
         // Save the last generated username
@@ -67,7 +68,7 @@ public class QKART_Tests {
         // Visit the login page and login with the previuosly registered user
         Login login = new Login(driver);
         login.navigateToLoginPage();
-         status = login.PerformLogin(lastGeneratedUserName, "abc@123");
+         status = login.PerformLogin(lastGeneratedUserName, password);
          logStatus("Test Step", "User Perform Login: ", status ? "PASS" : "FAIL");
         assertTrue(status, "Failed to login with registered user");
 
@@ -77,9 +78,9 @@ public class QKART_Tests {
 
          logStatus("End TestCase", "Test Case 1: Verify user Registration : ", status
          ? "PASS" : "FAIL");
-        takeScreenshot(driver, "EndTestCase", "TestCase1");
+      //  takeScreenshot(driver, "EndTestCase", "TestCase1");
     }
-    @Test(enabled=false)
+    @Test(priority = 2,description = "Verify re-registering an already registered user fails",groups = {"Sanity_test"})
     public void TestCase02() throws InterruptedException {
         Boolean status;
         logStatus("Start Testcase", "Test Case 2: Verify User Registration with an existing username ", "DONE");
@@ -111,7 +112,7 @@ public class QKART_Tests {
         
     }
 
-    @Test(enabled=false)
+    @Test(priority = 3, description = "Verify the functionality of search text box",groups = {"Sanity_test"})
     public void TestCase03() throws InterruptedException {
         logStatus("TestCase 3", "Start test case : Verify functionality of search box ", "DONE");
         boolean status;
@@ -178,7 +179,7 @@ public class QKART_Tests {
         
     }
 
-    @Test(enabled=true)
+    @Test(priority = 4,description="Verify the existence of size chart for certain items and validate contents of size chart",groups = {"Regression_Test"})
     public void TestCase04() throws InterruptedException {
         logStatus("TestCase 4", "Start test case : Verify the presence of size Chart", "DONE");
         boolean status = false;
@@ -214,7 +215,7 @@ public class QKART_Tests {
 
                 // Open the size chart
                 status = result.openSizechart();
-                assertTrue(status,"Test Case Fail. Failure to open Size Chart : FAIL");
+                Assert.assertTrue(status,"Test Case Fail. Failure to open Size Chart : FAIL");
                 
                 // Verify if the size chart contents matches the expected values
                 status = result.validateSizeChartContents(expectedTableHeaders, expectedTableBody, driver);
@@ -233,8 +234,9 @@ public class QKART_Tests {
         logStatus("TestCase 4", "End Test Case: Validated Size Chart Details", status ? "PASS" : "FAIL");
         
     }
-    @Test(enabled=false)
-    public void TestCase05() throws InterruptedException {
+    @Test(priority = 5,description = "Verify that a new user can add multiple products in to the cart and Checkout",groups = {"Sanity_test"})
+    @Parameters({"ProductNameToSearchFor","ProductNameToSearchFor2","AddressDetails"})
+    public void TestCase05(String p1,String p2,String ad) throws InterruptedException {
         Boolean status;
         logStatus("Start TestCase", "Test Case 5: Verify Happy Flow of buying products", "DONE");
 
@@ -269,20 +271,20 @@ public class QKART_Tests {
         homePage.navigateToHome();
 
         // Find required products by searching and add them to the user's cart
-        status = homePage.searchForProduct("YONEX");
+        status = homePage.searchForProduct(p1);
         Assert.assertTrue(status,"Yonex not found");
-        homePage.addProductToCart("YONEX Smash Badminton Racquet");
-        status = homePage.searchForProduct("Tan");
+        homePage.addProductToCart(p1);
+        status = homePage.searchForProduct(p2);
         Assert.assertTrue(status,"Tan not found");
-        homePage.addProductToCart("Tan Leatherette Weekender Duffle");
+        homePage.addProductToCart(p2);
 
         // Click on the checkout button
         homePage.clickCheckout();
 
         // Add a new address on the Checkout page and select it
         Checkout checkoutPage = new Checkout(driver);
-        checkoutPage.addNewAddress("Addr line 1 addr Line 2 addr line 3");
-        checkoutPage.selectAddress("Addr line 1 addr Line 2 addr line 3");
+        checkoutPage.addNewAddress(ad);
+        checkoutPage.selectAddress(ad);
 
         // Place the order
         checkoutPage.placeOrder();
@@ -304,8 +306,9 @@ public class QKART_Tests {
        
     }
 
-    @Test(enabled=false)
-    public void TestCase06() throws InterruptedException {
+    @Test(priority = 6,description = "Verify that the contents of the cart can be edited",groups = {"Regression_Test"})
+    @Parameters({"Xtend","Yarine"})
+    public void TestCase06(String xtend,String yarine) throws InterruptedException {
         Boolean status;
         logStatus("Start TestCase", "Test Case 6: Verify that cart can be edited", "DONE");
         Home homePage = new Home(driver);
@@ -332,22 +335,22 @@ public class QKART_Tests {
         // }
 
         homePage.navigateToHome();
-        status = homePage.searchForProduct("Xtend");
+        status = homePage.searchForProduct(xtend);
         Assert.assertTrue(status,"Xtend not found");
         homePage.addProductToCart("Xtend Smart Watch");
 
-        status = homePage.searchForProduct("Yarine");
+        status = homePage.searchForProduct(yarine);
         Assert.assertTrue(status,"Yarine not found");
         homePage.addProductToCart("Yarine Floor Lamp");
 
         // update watch quantity to 2
-        homePage.changeProductQuantityinCart("Xtend Smart Watch", 2);
+        homePage.changeProductQuantityinCart(xtend, 2);
 
         // update table lamp quantity to 0
-        homePage.changeProductQuantityinCart("Yarine Floor Lamp", 0);
+        homePage.changeProductQuantityinCart(yarine, 0);
 
         // update watch quantity again to 1
-        homePage.changeProductQuantityinCart("Xtend Smart Watch", 1);
+        homePage.changeProductQuantityinCart(xtend, 1);
 
         homePage.clickCheckout();
 
@@ -379,8 +382,9 @@ public class QKART_Tests {
 
 
 
-    @Test(enabled = false)
-    public void TestCase07() throws InterruptedException {
+    @Test(priority = 7,description = "Verify that insufficient balance error is thrown when the wallet balance is not enough",groups={"Sanity_test"})
+    @Parameters({"ProductName","Qty"})
+    public void TestCase07(String pname,String Qty) throws InterruptedException {
         Boolean status;
         logStatus("Start TestCase",
                 "Test Case 7: Verify that insufficient balance error is thrown when the wallet balance is not enough",
@@ -414,11 +418,11 @@ public class QKART_Tests {
 
         Home homePage = new Home(driver);
         homePage.navigateToHome();
-        status = homePage.searchForProduct("Stylecon");
+        status = homePage.searchForProduct(pname);
         Assert.assertTrue(status,"Stylecon product search failed");
-        homePage.addProductToCart("Stylecon 9 Seater RHS Sofa Set ");
-
-        homePage.changeProductQuantityinCart("Stylecon 9 Seater RHS Sofa Set ", 10);
+        homePage.addProductToCart(pname);
+            int qty=Integer.parseInt(Qty);
+        homePage.changeProductQuantityinCart(pname, qty);
 
         homePage.clickCheckout();
 
@@ -439,14 +443,14 @@ public class QKART_Tests {
         
     }
 
-    @Test(enabled = false)
+    @Test(priority = 8, description = "Verify that a product added to a cart is available when a new tab is added",groups = {"Regression_Test"})
     public void TestCase08() throws InterruptedException {
         Boolean status = false;
 
         logStatus("Start TestCase",
                 "Test Case 8: Verify that product added to cart is available when a new tab is opened",
                 "DONE");
-        takeScreenshot(driver, "StartTestCase", "TestCase09");
+      //  takeScreenshot(driver, "StartTestCase", "TestCase09");
 
         Register registration = new Register(driver);
         registration.navigateToRegisterPage();
@@ -499,18 +503,18 @@ public class QKART_Tests {
         logStatus("End TestCase",
         "Test Case 8: Verify that product added to cart is available when a new tab is opened",
         status ? "PASS" : "FAIL");
-        takeScreenshot(driver, "EndTestCase", "TestCase08");
+        //takeScreenshot(driver, "EndTestCase", "TestCase08");
 
        
     }
-    @Test(enabled =false)
+    @Test(priority = 9,description = "Verify that privacy policy and about us links are working fine",groups = {"Regression_Test"})
     public void TestCase09() throws InterruptedException {
         Boolean status = false;
 
         logStatus("Start TestCase",
                 "Test Case 09: Verify that the Privacy Policy, About Us are displayed correctly ",
                 "DONE");
-        takeScreenshot(driver, "StartTestCase", "TestCase09");
+        //takeScreenshot(driver, "StartTestCase", "TestCase09");
 
         Register registration = new Register(driver);
         registration.navigateToRegisterPage();
@@ -588,16 +592,16 @@ public class QKART_Tests {
         logStatus("End TestCase",
         "Test Case 9: Verify that the Privacy Policy, About Us are displayed correctly ",
         "PASS");
-        takeScreenshot(driver, "EndTestCase", "TestCase9");
+       // takeScreenshot(driver, "EndTestCase", "TestCase9");
 
         
     }
-    @Test(enabled = false)
+    @Test(priority = 10,description = "Verify that the contact us dialog works fine",groups = {"Regression_Test"})
      public void TestCase10() throws InterruptedException {
         logStatus("Start TestCase",
                 "Test Case 10: Verify that contact us option is working correctly ",
                 "DONE");
-        takeScreenshot(driver, "StartTestCase", "TestCase10");
+        //takeScreenshot(driver, "StartTestCase", "TestCase10");
 
         Home homePage = new Home(driver);
         homePage.navigateToHome();
@@ -623,17 +627,17 @@ public class QKART_Tests {
                 "Test Case 10: Verify that contact us option is working correctly ",
                 "PASS");
 
-        takeScreenshot(driver, "EndTestCase", "TestCase10");
+        //takeScreenshot(driver, "EndTestCase", "TestCase10");
 
         Assert.assertTrue(true);
     }
-    @Test(enabled = false)
+    @Test(priority = 11,description = "Ensure that the Advertisement Links on the QKART page are clickable",groups = {"Sanity_test"})
     public void TestCase11() throws InterruptedException {
         Boolean status = false;
         logStatus("Start TestCase",
                 "Test Case 11: Ensure that the links on the QKART advertisement are clickable",
                 "DONE");
-        takeScreenshot(driver, "StartTestCase", "TestCase11");
+        //takeScreenshot(driver, "StartTestCase", "TestCase11");
 
         Register registration = new Register(driver);
         registration.navigateToRegisterPage();
